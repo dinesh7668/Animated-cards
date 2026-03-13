@@ -1,0 +1,515 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #030712;
+  --cyan: #00f5ff;
+  --purple: #bf00ff;
+  --green: #00ff88;
+  --orange: #ff6b00;
+  --pink: #ff0080;
+  --gold: #ffd700;
+}
+
+body {
+  background: var(--bg);
+  min-height: 100vh;
+  font-family: 'Rajdhani', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  text-shadow: 0 0 20px var(--cyan), 0 0 60px rgba(0, 245, 255, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  color: rgba(0, 245, 255, 0.4);
+  text-transform: uppercase;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 40px;
+  width: 100%;
+  max-width: 1100px;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  position: relative;
+  border-radius: 12px;
+  padding: 32px 28px;
+  background: rgba(3, 7, 18, 0.85);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+  perspective: 600px;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card-label {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.card h2 {
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 300;
+}
+
+.card-badge {
+  display: inline-block;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  padding: 4px 10px;
+  border-radius: 100px;
+  margin-top: 20px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* CARD 1 - SVG Stroke Draw */
+.card-svg-stroke h2 {
+  color: var(--cyan);
+  text-shadow: 0 0 15px var(--cyan);
+}
+
+.card-svg-stroke .card-badge {
+  background: rgba(0, 245, 255, 0.12);
+  color: var(--cyan);
+  border: 1px solid rgba(0, 245, 255, 0.3);
+}
+
+.card-svg-stroke svg.border-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.card-svg-stroke svg.border-svg rect {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  filter: drop-shadow(0 0 6px var(--cyan));
+  animation: strokeDraw 3s ease-in-out infinite alternate;
+}
+
+@keyframes strokeDraw {
+  0% {
+    stroke-dashoffset: 900;
+    opacity: 0.3;
+  }
+
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: -900;
+    opacity: 0.3;
+  }
+}
+
+/* CARD 2 - Conic Spin */
+@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.card-conic-spin {
+  z-index: 0;
+}
+
+.card-conic-spin::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 14px;
+  background: conic-gradient(from var(--angle), var(--purple), var(--cyan), var(--pink), var(--purple));
+  z-index: -1;
+  animation: spinConic 3s linear infinite;
+}
+
+.card-conic-spin::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 11px;
+  background: #060816;
+  z-index: -1;
+}
+
+@keyframes spinConic {
+  to {
+    --angle: 360deg;
+  }
+}
+
+.card-conic-spin h2 {
+  color: var(--purple);
+  text-shadow: 0 0 15px var(--purple);
+}
+
+.card-conic-spin .card-badge {
+  background: rgba(191, 0, 255, 0.12);
+  color: var(--purple);
+  border: 1px solid rgba(191, 0, 255, 0.3);
+}
+
+/* CARD 3 - Neon Pulse */
+.card-neon-pulse {
+  border: 2px solid var(--green);
+  box-shadow: 0 0 10px var(--green), 0 0 30px rgba(0, 255, 136, 0.3), inset 0 0 20px rgba(0, 255, 136, 0.05);
+  animation: neonPulse 2s ease-in-out infinite;
+}
+
+@keyframes neonPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 10px var(--green), 0 0 30px rgba(0, 255, 136, 0.3), inset 0 0 20px rgba(0, 255, 136, 0.05);
+  }
+
+  50% {
+    box-shadow: 0 0 20px var(--green), 0 0 60px rgba(0, 255, 136, 0.5), 0 0 100px rgba(0, 255, 136, 0.2), inset 0 0 40px rgba(0, 255, 136, 0.1);
+  }
+}
+
+.card-neon-pulse::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  filter: blur(1px);
+  animation: scanline 3s linear infinite;
+}
+
+@keyframes scanline {
+  0% {
+    top: -1px;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    top: calc(100% + 1px);
+    opacity: 0;
+  }
+}
+
+.card-neon-pulse h2 {
+  color: var(--green);
+  text-shadow: 0 0 15px var(--green);
+}
+
+.card-neon-pulse .card-badge {
+  background: rgba(0, 255, 136, 0.1);
+  color: var(--green);
+  border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+/* CARD 4 - Corner Sparks */
+.card-corner-sparks {
+  border: 1px solid rgba(255, 107, 0, 0.15);
+}
+
+.card-corner-sparks h2 {
+  color: var(--orange);
+  text-shadow: 0 0 15px var(--orange);
+}
+
+.card-corner-sparks .card-badge {
+  background: rgba(255, 107, 0, 0.1);
+  color: var(--orange);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+}
+
+.corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+}
+
+.corner::before,
+.corner::after {
+  content: '';
+  position: absolute;
+  background: var(--orange);
+  box-shadow: 0 0 8px var(--orange), 0 0 20px rgba(255, 107, 0, 0.5);
+  animation: cornerBlink 1.5s ease-in-out infinite;
+}
+
+.corner::before {
+  width: 2px;
+  height: 100%;
+}
+
+.corner::after {
+  width: 100%;
+  height: 2px;
+}
+
+.corner-tl {
+  top: 0;
+  left: 0;
+}
+
+.corner-tl::before {
+  top: 0;
+  left: 0;
+}
+
+.corner-tl::after {
+  top: 0;
+  left: 0;
+}
+
+.corner-tr {
+  top: 0;
+  right: 0;
+}
+
+.corner-tr::before {
+  top: 0;
+  right: 0;
+  left: auto;
+}
+
+.corner-tr::after {
+  top: 0;
+  right: 0;
+  left: auto;
+}
+
+.corner-bl {
+  bottom: 0;
+  left: 0;
+}
+
+.corner-bl::before {
+  bottom: 0;
+  top: auto;
+  left: 0;
+}
+
+.corner-bl::after {
+  bottom: 0;
+  top: auto;
+  left: 0;
+}
+
+.corner-br {
+  bottom: 0;
+  right: 0;
+}
+
+.corner-br::before {
+  bottom: 0;
+  top: auto;
+  right: 0;
+  left: auto;
+}
+
+.corner-br::after {
+  bottom: 0;
+  top: auto;
+  right: 0;
+  left: auto;
+}
+
+@keyframes cornerBlink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.25;
+    box-shadow: none;
+  }
+}
+
+/* CARD 5 - Lightning Canvas */
+.card-lightning {
+  border: 1px solid rgba(255, 0, 128, 0.12);
+}
+
+.card-lightning h2 {
+  color: var(--pink);
+  text-shadow: 0 0 15px var(--pink);
+}
+
+.card-lightning .card-badge {
+  background: rgba(255, 0, 128, 0.1);
+  color: var(--pink);
+  border: 1px solid rgba(255, 0, 128, 0.3);
+}
+
+.card-lightning canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 12px;
+}
+
+/* CARD 6 - Plasma Shimmer */
+.card-plasma {
+  overflow: visible;
+}
+
+.card-plasma-inner {
+  position: absolute;
+  inset: -3px;
+  border-radius: 15px;
+  background: linear-gradient(60deg, var(--gold), var(--orange), var(--pink), var(--purple), var(--cyan), var(--green), var(--gold));
+  background-size: 400% 400%;
+  animation: plasmaFlow 4s ease infinite;
+  filter: blur(1px);
+  z-index: -1;
+}
+
+.card-plasma-bg {
+  position: absolute;
+  inset: 2px;
+  border-radius: 12px;
+  background: #050c18;
+  z-index: 0;
+}
+
+.card-plasma-content {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes plasmaFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.card-plasma h2 {
+  color: var(--gold);
+  text-shadow: 0 0 15px var(--gold);
+}
+
+.card-plasma .card-badge {
+  background: rgba(255, 215, 0, 0.1);
+  color: var(--gold);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+/* Shared dots */
+.dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: dotPulse 1.5s ease-in-out infinite;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dotPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
+}

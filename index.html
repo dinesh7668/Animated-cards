@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electric Border Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1>Electric Border Cards</h1>
+<p class="subtitle">6 Futuristic Border Effects</p>
+
+<div class="grid">
+
+  <!-- 1: SVG Stroke Draw -->
+  <div class="card card-svg-stroke">
+    <svg class="border-svg" viewBox="0 0 300 230" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="298" height="228" rx="11"/>
+    </svg>
+    <div class="card-label">Effect 01</div>
+    <h2>SVG Stroke Draw</h2>
+    <p>A border stroke travels the perimeter using SVG dashoffset animation, creating a precise electrical trace effect.</p>
+    <div class="dots">
+      <div class="dot" style="background:var(--cyan)"></div>
+      <div class="dot" style="background:var(--cyan)"></div>
+      <div class="dot" style="background:var(--cyan)"></div>
+    </div>
+    <span class="card-badge">Active</span>
+  </div>
+
+  <!-- 2: Conic Spin -->
+  <div class="card card-conic-spin">
+    <div class="card-label">Effect 02</div>
+    <h2>Conic Gradient Spin</h2>
+    <p>A conic gradient rotates continuously behind the card, creating a swept-light border suggesting electromotive force.</p>
+    <div class="dots">
+      <div class="dot" style="background:var(--purple)"></div>
+      <div class="dot" style="background:var(--pink)"></div>
+      <div class="dot" style="background:var(--cyan)"></div>
+    </div>
+    <span class="card-badge">Rotating</span>
+  </div>
+
+  <!-- 3: Neon Pulse -->
+  <div class="card card-neon-pulse">
+    <div class="card-label">Effect 03</div>
+    <h2>Neon Glow Pulse</h2>
+    <p>Layered box-shadows breathe in and out, mimicking the voltage fluctuation of real neon phosphor tubes.</p>
+    <div class="dots">
+      <div class="dot" style="background:var(--green)"></div>
+      <div class="dot" style="background:var(--green)"></div>
+      <div class="dot" style="background:var(--green)"></div>
+    </div>
+    <span class="card-badge">Pulsing</span>
+  </div>
+
+  <!-- 4: Corner Sparks -->
+  <div class="card card-corner-sparks">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="card-label">Effect 04</div>
+    <h2>Corner Spark Brackets</h2>
+    <p>L-shaped electrodes anchor each corner, flickering independently to simulate unstable high-voltage contact points.</p>
+    <div class="dots">
+      <div class="dot" style="background:var(--orange)"></div>
+      <div class="dot" style="background:var(--orange)"></div>
+      <div class="dot" style="background:var(--orange)"></div>
+    </div>
+    <span class="card-badge">Charged</span>
+  </div>
+
+  <!-- 5: Lightning Canvas -->
+  <div class="card card-lightning">
+    <canvas id="lightningCanvas"></canvas>
+    <div class="card-label">Effect 05</div>
+    <h2>Lightning Arc Border</h2>
+    <p>Procedural fractal lightning arcs travel the border in real-time, generated fresh every frame via Canvas API.</p>
+    <div class="dots">
+      <div class="dot" style="background:var(--pink)"></div>
+      <div class="dot" style="background:var(--pink)"></div>
+      <div class="dot" style="background:var(--pink)"></div>
+    </div>
+    <span class="card-badge">Live</span>
+  </div>
+
+  <!-- 6: Plasma Shimmer -->
+  <div class="card card-plasma">
+    <div class="card-plasma-inner"></div>
+    <div class="card-plasma-bg"></div>
+    <div class="card-plasma-content">
+      <div class="card-label">Effect 06</div>
+      <h2>Plasma Shimmer</h2>
+      <p>A full-spectrum animated gradient cycles beneath the border, every color like superheated plasma discharge.</p>
+      <div class="dots">
+        <div class="dot" style="background:var(--gold)"></div>
+        <div class="dot" style="background:var(--pink)"></div>
+        <div class="dot" style="background:var(--cyan)"></div>
+      </div>
+      <span class="card-badge">Rainbow</span>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
